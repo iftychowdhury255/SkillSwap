@@ -1,63 +1,57 @@
 from django.db import models
 
-# Create your models here.
-# hero section
+
 class HeroSection(models.Model):
-    title = models.CharField(max_length=200)
     description = models.TextField()
-    image = models.ImageField(upload_to='hero_images/')
+    image = models.ImageField(upload_to="hero/")
     button1_text = models.CharField(max_length=50)
     button1_link = models.URLField()
-    button2_text = models.CharField(max_length=50, blank=True, null=True)
     button2_link = models.URLField(blank=True, null=True)
-    tagline = models.CharField(max_length=100, blank=True, null=True)
+    button2_text = models.CharField(max_length=50, blank=True, null=True)
 
     def __str__(self):
-        return self.title
-    
-class SectionData(models.Model):
-    section_name = models.CharField(max_length=100)
-    title = models.CharField(max_length=200)
-    description = models.TextField(null=True, blank=True)
-    
+        return "Hero Section"
+
+
+class Stat(models.Model):
+    icon_class = models.CharField(max_length=50)  # Example: fas fa-users
+    number = models.PositiveIntegerField()
+    label = models.CharField(max_length=100)
+
     def __str__(self):
-        return self.title
-    
-class CountSection(models.Model):
-    icon = models.ImageField(upload_to='count_icons/')
-    count_number = models.IntegerField()
-    count_text = models.CharField(max_length=100)
-    def __str__(self):
-        return f"{self.count_number} - {self.count_text}"
-    
-class CardModel(models.Model):
-    icon = models.ImageField(upload_to='card_icons/')
+        return self.label
+
+
+class Feature(models.Model):
+    icon_class = models.CharField(max_length=50)
     title = models.CharField(max_length=100)
     description = models.TextField()
-    
-    class Meta:
-        abstract = True
-    
+
     def __str__(self):
         return self.title
-    
-class SkillSwap(CardModel):
-    pass
 
 
-class WhyChooseUs(CardModel):
-    pass
+class Step(models.Model):
+    icon_class = models.CharField(max_length=50)
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
 
 
-class CtaModel(models.Model):
-    title = models.CharField(max_length=200)
+class CTA(models.Model):
     description = models.TextField()
     button_text = models.CharField(max_length=50)
     button_link = models.URLField()
-    point_1 = models.CharField(max_length=100, blank=True, null=True)
-    point_2 = models.CharField(max_length=100, blank=True, null=True)
-    point_3 = models.CharField(max_length=100, blank=True, null=True)
-    
+    point_1 = models.CharField(max_length=100)
+    point_2 = models.CharField(max_length=100)
+    point_3 = models.CharField(max_length=100)
+
     def __str__(self):
-        return self.title
-    
+        return "CTA Section"
