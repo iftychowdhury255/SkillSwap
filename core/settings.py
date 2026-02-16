@@ -185,6 +185,10 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # EMAIL_HOST_USER = 'your-email@gmail.com'
 # EMAIL_HOST_PASSWORD = 'your-app-password'
 
+# Admin Email for Credit Requests
+ADMIN_EMAIL = 'admin@skillswap.com'  # Change to actual admin email
+DEFAULT_FROM_EMAIL = 'noreply@skillswap.com'
+
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 
 CRISPY_TEMPLATE_PACK = "bootstrap5"

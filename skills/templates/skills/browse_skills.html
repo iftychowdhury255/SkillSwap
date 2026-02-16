@@ -18,7 +18,7 @@
                     <select name="skill" class="form-select">
                         <option value="">All Skills</option>
                         {% for skill in skills %}
-                        <option value="{{ skill.id }}" {% if skill.id==selected_skill_id %}selected{% endif %}>
+                        <option value="{{ skill.id }}" {% if skill.id == selected_skill_id %}selected{% endif %}>
                             {{ skill.name }}
                         </option>
                         {% endfor %}
@@ -42,7 +42,7 @@
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" data-bs-toggle="tab" data-bs-target="#requests" type="button">
-                <i class="bi bi-hand-thumbs-up"></i> Skill Requests ({{ requests.count }})
+                <i class="bi bi-hand-thumbs-up"></i> Skill Requests ({{ skill_requests.count }})
             </button>
         </li>
     </ul>
@@ -91,9 +91,9 @@
 
         <!-- Requests Tab -->
         <div class="tab-pane fade" id="requests">
-            {% if requests %}
+            {% if skill_requests %}
             <div class="row">
-                {% for request in requests %}
+                {% for request in skill_requests %}
                 <div class="col-md-6 mb-3">
                     <div class="card shadow-sm">
                         <div class="card-body">

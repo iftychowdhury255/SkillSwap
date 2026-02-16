@@ -16,6 +16,11 @@ class NotificationListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         return Notification.objects.filter(user=self.request.user).order_by('-created_at')
 
+    def get(self, request, *args, **kwargs):
+        # Mark all unread notifications as read when the page is visited
+        Notification.objects.filter(user=request.user, is_read=False).update(is_read=True)
+        return super().get(request, *args, **kwargs)
+
 
 class MarkNotificationReadView(LoginRequiredMixin, View):
     """Mark a specific notification as read"""

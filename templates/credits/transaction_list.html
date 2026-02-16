@@ -222,7 +222,37 @@
 </div>
 
 <div class="container py-4">
+    <!-- Current Balance Card -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center py-4">
+                    <h5 class="text-muted mb-2">Current Balance</h5>
+                    <h2 class="mb-0" style="color: #00b4db; font-weight: 700;">
+                        <i class="bi bi-coin"></i> {{ current_balance }} Credits
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body py-4">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-plus-circle text-success"></i> Need More Credits?
+                    </h5>
+                    <p class="card-text text-muted mb-3">Request additional credits from the admin.</p>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                        data-bs-target="#creditRequestModal">
+                        <i class="bi bi-envelope"></i> Request Credits
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction History -->
     <div class="table-card">
+
         <div class="table-responsive">
             <table class="table custom-table">
                 <thead>
@@ -278,6 +308,53 @@
                     {% endfor %}
                 </tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+<!-- Credit Request Modal -->
+<div class="modal fade" id="creditRequestModal" tabindex="-1" aria-labelledby="creditRequestModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"
+                style="background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%); color: white;">
+                <h5 class="modal-title" id="creditRequestModalLabel">
+                    <i class="bi bi-envelope"></i> Request Additional Credits
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <form method="post" action="{% url 'credits:credit_request' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> Your request will be sent to the admin for review.
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_amount" class="form-label fw-bold">Credits Requested</label>
+                        <input type="number" class="form-control" id="id_amount" name="amount" min="1" max="100"
+                            required placeholder="Enter amount (1-100)">
+                        <div class="form-text">How many credits do you need? (Maximum 100)</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_reason" class="form-label fw-bold">Reason for Request</label>
+                        <textarea class="form-control" id="id_reason" name="reason" rows="4" required
+                            placeholder="Please explain why you need additional credits"></textarea>
+                        <div class="form-text">Provide a clear explanation to help admin review your request</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> Send Request
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

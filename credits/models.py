@@ -56,3 +56,38 @@ class CreditTransaction(models.Model):
     def __str__(self):
         sign = '+' if self.amount > 0 else ''
         return f"{self.user.username}: {sign}{self.amount} credits ({self.get_transaction_type_display()})"
+
+
+class CreditRequest(models.Model):
+    """
+    Model to store and track credit increase requests from users.
+    """
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('approved', 'Approved'),
+        ('rejected', 'Rejected'),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='credit_requests'
+    )
+    amount = models.IntegerField(help_text='Number of credits requested')
+    reason = models.TextField()
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    
+    admin_notes = models.TextField(blank=True, help_text='Notes from the admin about this request')
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['user', '-created_at']),
+            models.Index(fields=['status']),
+        ]
+
+    def __str__(self):
+        return f"Request for {self.amount} credits by {self.user.username} ({self.status})"

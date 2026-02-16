@@ -3,301 +3,793 @@
 
 {% block title %}Dashboard - SkillSwap{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<style>
+    /* Dashboard Header */
+    .dashboard-header {
+        background: white;
+        padding: 1.5rem 0;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .dashboard-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.25rem;
+    }
+
+    .dashboard-header p {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .action-btns {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .action-btn {
+        padding: 0.6rem 1.25rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .action-btn i {
+        font-size: 0.8rem;
+    }
+
+    .btn-primary-custom {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        border: none;
+    }
+
+    .btn-primary-custom:hover {
+        background: #076692cc;
+        color: white;
+    }
+
+    .btn-outline-custom {
+        background: white;
+        color: #076692cc;
+        border: 2px solid #076692cc;
+    }
+
+    .btn-outline-custom:hover {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.25rem;
+        border: 1px solid #e9ecef;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .stat-icon.credits {
+        background: rgba(102, 126, 234, 0.1);
+        color: #076692cc;
+    }
+
+    .stat-icon.active {
+        background: rgba(26, 188, 156, 0.1);
+        color: #1abc9c;
+    }
+
+    .stat-icon.pending {
+        background: rgba(243, 156, 18, 0.1);
+        color: #f39c12;
+    }
+
+    .stat-icon.completed {
+        background: rgba(52, 152, 219, 0.1);
+        color: #3498db;
+    }
+
+    .stat-content h6 {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: #95a5a6;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-content h3 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    /* Activity Card */
+    .activity-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .activity-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .activity-header h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .view-all-link {
+        color: #076692cc;
+        font-size: 0.85rem;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .view-all-link:hover {
+        color: #076692cc;
+    }
+
+    /* Tabs */
+    .custom-tabs {
+        border-bottom: 1px solid #e9ecef;
+        padding: 0 1.25rem;
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .tab-btn {
+        background: transparent;
+        border: none;
+        padding: 0.875rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #7f8c8d;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover {
+        color: #076692cc;
+    }
+
+    .tab-btn.active {
+        color: #076692cc;
+        border-bottom-color: #076692cc;
+    }
+
+    .tab-content-area {
+        display: none;
+        padding: 1.25rem;
+    }
+
+    .tab-content-area.active {
+        display: block;
+    }
+
+    /* Table Styles */
+    .simple-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .simple-table thead th {
+        background: #f8f9fa;
+        padding: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #7f8c8d;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .simple-table tbody td {
+        padding: 1rem 0.75rem;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 0.875rem;
+    }
+
+    .simple-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    /* User Avatar in Table */
+    .user-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .user-avatar-sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    /* Status Badges */
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .status-badge.pending {
+        background: #f39c12;
+        color: white;
+    }
+
+    .status-badge.accepted {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+    }
+
+    .status-badge.completed {
+        background: #1abc9c;
+        color: white;
+    }
+
+    .status-badge.active {
+        background: #1abc9c;
+        color: white;
+    }
+
+    .status-badge.inactive {
+        background: #95a5a6;
+        color: white;
+    }
+
+    /* Detail Button */
+    .detail-btn {
+        background: white;
+        color: #076692cc;
+        border: 1px solid #076692cc;
+        padding: 0.4rem 1rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .detail-btn:hover {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+    }
+
+    /* List Items */
+    .list-item {
+        padding: 1rem 0;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .list-item:last-child {
+        border-bottom: none;
+    }
+
+    .list-item-title {
+        font-weight: 700;
+        color: #2c3e50;
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .level-badge {
+        background: #f8f9fa;
+        color: #076692cc;
+        padding: 0.25rem 0.65rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border: 1px solid #e9ecef;
+        margin-left: 0.5rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #076692cc;
+        margin-bottom: 1rem;
+        opacity: 0.3;
+    }
+
+    .empty-state p {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-btn {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .empty-btn:hover {
+        background: #076692cc;
+        color: white;
+    }
+
+    /* Sidebar Cards */
+    .sidebar-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e9ecef;
+        margin-bottom: 1.5rem;
+    }
+
+    .sidebar-card-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .sidebar-card-header h5 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .sidebar-card-body {
+        padding: 1.25rem;
+    }
+
+    /* Skill Tags */
+    .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .skill-tag {
+        background: white;
+        color: #076692cc;
+        border: 1px solid #076692cc;
+        padding: 0.4rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.3s ease;
+    }
+
+    .skill-tag:hover {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+    }
+
+    .skill-count {
+        background: #f8f9fa;
+        color: #076692cc;
+        padding: 0.1rem 0.5rem;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    /* Stats Card */
+    .stats-card {
+        background: #2c3e50;
+        color: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+    }
+
+    .stats-card h5 {
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+    }
+
+    .stat-row {
+        margin-bottom: 1.25rem;
+    }
+
+    .stat-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .stat-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label-text {
+        opacity: 0.8;
+        color: white;
+    }
+
+    .stat-label-value {
+        font-weight: 700;
+        color: white;
+    }
+
+    .progress-bar-custom {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.5s ease;
+    }
+
+    .progress-fill.primary {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    }
+
+    .progress-fill.success {
+        background: #1abc9c;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dashboard-header h2 {
+            font-size: 1.25rem;
+        }
+
+        .action-btns {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .action-btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-content h3 {
+            font-size: 1.5rem;
+        }
+
+        .custom-tabs {
+            overflow-x: auto;
+        }
+
+        .simple-table {
+            font-size: 0.8rem;
+        }
+
+        .simple-table thead th,
+        .simple-table tbody td {
+            padding: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="container-fluid px-4">
     <!-- Header Section -->
-    <div
-        class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
-        <div>
-            <h2 class="fw-bold text-dark mb-1">Welcome back, {{ user.get_full_name_or_username }}!</h2>
-            <p class="text-muted mb-0">Here's what's happening on SkillSwap today.</p>
-        </div>
-        <div class="d-flex gap-2 w-100 w-md-auto">
-            <a href="{% url 'skills:offer_create' %}" class="btn btn-primary shadow-sm flex-fill flex-md-grow-0">
-                <i class="fas fa-plus me-1"></i> Offer a Skill
-            </a>
-            <a href="{% url 'skills:request_create' %}"
-                class="btn btn-outline-primary shadow-sm flex-fill flex-md-grow-0">
-                <i class="fas fa-search me-1"></i> Request a Skill
-            </a>
-        </div>
-    </div>
-
-    <!-- Error Message (if any) -->
-    {% if error_message %}
-    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-        <i class="fas fa-exclamation-triangle me-2"></i>{{ error_message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-    {% endif %}
-
-    <!-- Quick Stats Grid -->
-    <div class="row g-3 mb-5">
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100 overflow-hidden">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-3">
-                            <i class="fas fa-coins fa-2x text-primary"></i>
-                        </div>
-                        <div class="flex-grow-1 ms-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Credits</h6>
-                            <h3 class="mb-0 fw-bold">{{ user_credits }}</h3>
-                        </div>
-                    </div>
-                </div>
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2>Welcome back, {{ user.get_full_name_or_username }}!</h2>
+                <p>Here's what's happening on SkillSwap today.</p>
             </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-shrink-0 bg-success bg-opacity-10 p-3 rounded-3">
-                            <i class="fas fa-handshake fa-2x text-success"></i>
-                        </div>
-                        <div class="flex-grow-1 ms-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Active Matches</h6>
-                            <h3 class="mb-0 fw-bold">{{ accepted_matches }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-shrink-0 bg-warning bg-opacity-10 p-3 rounded-3">
-                            <i class="fas fa-hourglass-half fa-2x text-warning"></i>
-                        </div>
-                        <div class="flex-grow-1 ms-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Pending</h6>
-                            <h3 class="mb-0 fw-bold">{{ pending_matches }}</h3>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-shrink-0 bg-info bg-opacity-10 p-3 rounded-3">
-                            <i class="fas fa-check-double fa-2x text-info"></i>
-                        </div>
-                        <div class="flex-grow-1 ms-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Completed</h6>
-                            <h3 class="mb-0 fw-bold">{{ completed_matches }}</h3>
-                        </div>
-                    </div>
+            <div class="col-lg-4">
+                <div class="action-btns">
+                    <a href="{% url 'skills:offer_create' %}" class="action-btn btn-primary-custom">
+                        <i class="bi bi-plus-circle-fill"></i> Offer a Skill
+                    </a>
+                    <a href="{% url 'skills:request_create' %}" class="action-btn btn-outline-custom">
+                        <i class="bi bi-search"></i> Request a Skill
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row g-4">
-        <!-- Main Content Area -->
-        <div class="col-12 col-xl-8">
-            <!-- Recent Activity Navigation -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 fw-bold">Recent Activity</h5>
-                    <a href="{% url 'exchange:match_list' %}" class="btn btn-sm btn-link text-decoration-none">View
-                        All</a>
-                </div>
-                <div class="card-body p-0">
-                    <ul class="nav nav-tabs px-3 border-0" id="activityTabs" role="tablist">
-                        <li class="nav-item">
-                            <button class="nav-link active border-0 py-3" id="matches-tab" data-bs-toggle="tab"
-                                data-bs-target="#matches" type="button">Matches</button>
-                        </li>
-                        <li class="nav-item">
-                            <button class="nav-link border-0 py-3" id="offers-tab" data-bs-toggle="tab"
-                                data-bs-target="#offers" type="button">My Offers</button>
-                        </li>
-                        <li class="nav-item">
-                            <button class="nav-link border-0 py-3" id="requests-tab" data-bs-toggle="tab"
-                                data-bs-target="#requests" type="button">My Requests</button>
-                        </li>
-                    </ul>
-                    <div class="tab-content border-top" id="activityTabsContent">
-                        <!-- Matches Tab -->
-                        <div class="tab-pane fade show active p-4" id="matches" role="tabpanel">
-                            {% if recent_matches %}
-                            <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Partner</th>
-                                            <th>Skill</th>
-                                            <th>Status</th>
-                                            <th>Date</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for match in recent_matches %}
-                                        <tr>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    {% with other_user=match.get_other_user|default:match.requester %}
-                                                    {% if other_user %}
-                                                    <div class="avatar-sm bg-primary text-white rounded-circle me-2 d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
-                                                        {{ other_user.username|make_list|first|upper }}
-                                                    </div>
-                                                    <span>{{ other_user.username }}</span>
-                                                    {% else %}
-                                                    <span class="text-muted">Unknown User</span>
-                                                    {% endif %}
-                                                    {% endwith %}
-                                                </div>
-                                            </td>
-                                            <td>{{ match.offer.skill.name|default:"N/A" }}</td>
-                                            <td>
-                                                <span class="badge rounded-pill 
-                                                        {% if match.status == 'pending' %}bg-warning
-                                                        {% elif match.status == 'accepted' %}bg-primary
-                                                        {% elif match.status == 'completed' %}bg-success
-                                                        {% else %}bg-secondary{% endif %}">
-                                                    {{ match.get_status_display }}
-                                                </span>
-                                            </td>
-                                            <td><small class="text-muted">{{ match.matched_on|date:"M d" }}</small></td>
-                                            <td>
-                                                <a href="{% url 'exchange:match_detail' match.pk %}"
-                                                    class="btn btn-sm btn-outline-primary">Details</a>
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                            {% else %}
-                            <div class="text-center py-4">
-                                <img src="{% static 'images/empty_matches.svg' %}" alt="No matches"
-                                    style="height: 120px;" class="mb-3 opacity-50">
-                                <p class="text-muted">No recent matches found. Start by requesting a skill!</p>
-                                <a href="{% url 'exchange:potential_matches' %}" class="btn btn-sm btn-primary">Find
-                                    Matches</a>
-                            </div>
-                            {% endif %}
-                        </div>
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon credits">
+                <i class="bi bi-coin"></i>
+            </div>
+            <div class="stat-content">
+                <h6>Credits</h6>
+                <h3>{{ user_credits }}</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon active">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div class="stat-content">
+                <h6>Active Matches</h6>
+                <h3>{{ accepted_matches }}</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon pending">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="stat-content">
+                <h6>Pending</h6>
+                <h3>{{ pending_matches }}</h3>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon completed">
+                <i class="bi bi-award-fill"></i>
+            </div>
+            <div class="stat-content">
+                <h6>Completed</h6>
+                <h3>{{ completed_matches }}</h3>
+            </div>
+        </div>
+    </div>
 
-                        <!-- Offers Tab -->
-                        <div class="tab-pane fade p-4" id="offers" role="tabpanel">
-                            {% if recent_offers %}
-                            <div class="list-group list-group-flush">
-                                {% for offer in recent_offers %}
-                                <div class="list-group-item px-0 py-3 border-0 border-bottom">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div>
-                                            <h6 class="mb-1 fw-bold">{{ offer.skill.name }}</h6>
-                                            <div class="d-flex gap-2">
-                                                {% for tag in offer.tags.all %}
-                                                <span class="badge bg-light text-dark fw-normal border">{{ tag.name
-                                                    }}</span>
-                                                {% endfor %}
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-lg-8">
+            <div class="activity-card">
+                <div class="activity-header">
+                    <h5>Recent Activity</h5>
+                    <a href="{% url 'exchange:match_list' %}" class="view-all-link">View All</a>
+                </div>
+
+                <div class="custom-tabs">
+                    <button class="tab-btn active" onclick="switchTab('matches')">Matches</button>
+                    <button class="tab-btn" onclick="switchTab('offers')">My Offers</button>
+                    <button class="tab-btn" onclick="switchTab('requests')">My Requests</button>
+                </div>
+
+                <!-- Matches Tab -->
+                <div class="tab-content-area active" id="matchesTab">
+                    {% if recent_matches %}
+                    <div class="table-responsive">
+                        <table class="simple-table">
+                            <thead>
+                                <tr>
+                                    <th>Partner</th>
+                                    <th>Skill</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for match in recent_matches %}
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            {% with other_user=match.get_other_user|default:match.requester %}
+                                            {% if other_user %}
+                                            <div class="user-avatar-sm">
+                                                {{ other_user.username|make_list|first|upper }}
                                             </div>
+                                            <span>{{ other_user.username }}</span>
+                                            {% else %}
+                                            <span class="text-muted">Unknown</span>
+                                            {% endif %}
+                                            {% endwith %}
                                         </div>
-                                        <div class="text-end">
-                                            <span
-                                                class="badge {% if offer.is_active %}bg-success{% else %}bg-secondary{% endif %} mb-1">
-                                                {% if offer.is_active %}Active{% else %}Inactive{% endif %}
-                                            </span><br>
-                                            <small class="text-muted">{{ offer.created_at|date:"M d, Y" }}</small>
-                                        </div>
-                                    </div>
-                                </div>
+                                    </td>
+                                    <td>{{ match.offer.skill.name|default:"N/A" }}</td>
+                                    <td>
+                                        <span class="status-badge {{ match.status }}">
+                                            {{ match.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td><small class="text-muted">{{ match.matched_on|date:"M d" }}</small></td>
+                                    <td>
+                                        <a href="{% url 'exchange:match_detail' match.pk %}"
+                                            class="detail-btn">Details</a>
+                                    </td>
+                                </tr>
                                 {% endfor %}
-                            </div>
-                            {% else %}
-                            <p class="text-muted text-center py-4">You haven't offered any skills yet.</p>
-                            {% endif %}
-                        </div>
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        <p>No recent matches found.</p>
+                        <a href="{% url 'exchange:potential_matches' %}" class="empty-btn">Find Matches</a>
+                    </div>
+                    {% endif %}
+                </div>
 
-                        <!-- Requests Tab -->
-                        <div class="tab-pane fade p-4" id="requests" role="tabpanel">
-                            {% if recent_requests %}
-                            <div class="list-group list-group-flush">
-                                {% for request in recent_requests %}
-                                <div class="list-group-item px-0 py-3 border-0 border-bottom">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div>
-                                            <h6 class="mb-1 fw-bold">{{ request.skill.name }}</h6>
-                                            <span class="badge bg-light text-primary border">{{
-                                                request.get_experience_level_display }}</span>
-                                        </div>
-                                        <div class="text-end">
-                                            <span
-                                                class="badge {% if request.is_active %}bg-success{% else %}bg-secondary{% endif %} mb-1">
-                                                {% if request.is_active %}Active{% else %}Inactive{% endif %}
-                                            </span><br>
-                                            <small class="text-muted">{{ request.created_at|date:"M d, Y" }}</small>
-                                        </div>
-                                    </div>
-                                </div>
-                                {% endfor %}
+                <!-- Offers Tab -->
+                <div class="tab-content-area" id="offersTab">
+                    {% if recent_offers %}
+                    {% for offer in recent_offers %}
+                    <div class="list-item">
+                        <div>
+                            <div class="list-item-title">
+                                {{ offer.skill.name }}
+                                <span class="level-badge">{{ offer.get_experience_level_display }}</span>
                             </div>
-                            {% else %}
-                            <p class="text-muted text-center py-4">You haven't made any skill requests yet.</p>
-                            {% endif %}
+                        </div>
+                        <div class="text-end">
+                            <span class="status-badge {% if offer.is_active %}active{% else %}inactive{% endif %}">
+                                {% if offer.is_active %}Active{% else %}Inactive{% endif %}
+                            </span>
+                            <div><small class="text-muted">{{ offer.created_at|date:"M d, Y" }}</small></div>
                         </div>
                     </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-briefcase"></i>
+                        <p>You haven't offered any skills yet.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Requests Tab -->
+                <div class="tab-content-area" id="requestsTab">
+                    {% if recent_requests %}
+                    {% for request in recent_requests %}
+                    <div class="list-item">
+                        <div>
+                            <div class="list-item-title">
+                                {{ request.skill.name }}
+                                <span class="level-badge">{{ request.get_desired_level_display }}</span>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <span class="status-badge {% if request.is_active %}active{% else %}inactive{% endif %}">
+                                {% if request.is_active %}Active{% else %}Inactive{% endif %}
+                            </span>
+                            <div><small class="text-muted">{{ request.created_at|date:"M d, Y" }}</small></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="bi bi-hand-thumbs-up"></i>
+                        <p>You haven't made any skill requests yet.</p>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
 
-        <!-- Sidebar Area -->
-        <div class="col-12 col-xl-4">
-            <!-- Popular Skills Card -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-white border-0 py-3">
-                    <h5 class="mb-0 fw-bold">Trending Skills</h5>
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Trending Skills -->
+            <div class="sidebar-card">
+                <div class="sidebar-card-header">
+                    <h5>Trending Skills</h5>
                 </div>
-                <div class="card-body p-4 pt-0">
-                    <div class="d-flex flex-wrap gap-2">
+                <div class="sidebar-card-body">
+                    <div class="skill-tags">
                         {% for skill in popular_skills %}
-                        <a href="{% url 'skills:browse_skills' %}?skill={{ skill.id }}"
-                            class="btn btn-outline-secondary btn-sm rounded-pill px-3 mb-2">
-                            {{ skill.name }} <span class="badge bg-secondary ms-1">{{ skill.total_activity }}</span>
+                        <a href="{% url 'skills:browse_skills' %}?skill={{ skill.id }}" class="skill-tag">
+                            {{ skill.name }}
+                            <span class="skill-count">{{ skill.total_activity }}</span>
                         </a>
                         {% endfor %}
                     </div>
                 </div>
             </div>
 
-            <!-- Platform Stats -->
-            <div class="card border-0 shadow-lg bg-dark text-white mb-4 overflow-hidden position-relative"
-                style="min-height: 200px;">
-                <div class="card-body p-4 position-relative" style="z-index: 2;">
-                    <h5 class="fw-bold mb-3">Community Growth</h5>
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between mb-1">
-                            <span class="small">Skills Offered</span>
-                            <span class="small fw-bold">{{ total_offers }}</span>
-                        </div>
-                        <div class="progress" style="height: 6px; background-color: rgba(255,255,255,0.1);">
-                            <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
-                        </div>
+            <!-- Community Stats -->
+            <div class="stats-card">
+                <h5>Community Growth</h5>
+                <div class="stat-row">
+                    <div class="stat-label">
+                        <span class="stat-label-text">Skills Offered</span>
+                        <span class="stat-label-value">{{ total_offers }}</span>
                     </div>
-                    <div>
-                        <div class="d-flex justify-content-between mb-1">
-                            <span class="small">Successful Exchanges</span>
-                            <span class="small fw-bold">{{ total_matches }}</span>
-                        </div>
-                        <div class="progress" style="height: 6px; background-color: rgba(255,255,255,0.1);">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: 60%"></div>
-                        </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill primary" style="width: 75%"></div>
                     </div>
                 </div>
-                <!-- Abstract backround circles -->
-                <div class="position-absolute bg-primary opacity-10"
-                    style="width: 200px; height: 200px; border-radius: 50%; top: -100px; right: -50px;"></div>
-                <div class="position-absolute bg-success opacity-10"
-                    style="width: 150px; height: 150px; border-radius: 50%; bottom: -50px; left: -20px;"></div>
+                <div class="stat-row">
+                    <div class="stat-label">
+                        <span class="stat-label-text">Successful Exchanges</span>
+                        <span class="stat-label-value">{{ total_matches }}</span>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill success" style="width: 60%"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    function switchTab(tabName) {
+        // Remove active class from all tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Hide all tab content
+        document.querySelectorAll('.tab-content-area').forEach(content => {
+            content.classList.remove('active');
+        });
+
+        // Add active class to clicked tab
+        event.target.classList.add('active');
+
+        // Show corresponding content
+        document.getElementById(tabName + 'Tab').classList.add('active');
+    }
+</script>
 {% endblock %}

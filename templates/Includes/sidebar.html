@@ -38,6 +38,11 @@
                 <i class="fas fa-compass"></i>
                 <span>Browse Skills</span>
             </a>
+            <a href="{% url 'skills:request_list' %}"
+                class="sidebar-link {% if 'skills' in request.path and 'requests' in request.path and 'my-requests' not in request.path %}active{% endif %}">
+                <i class="fas fa-hand-point-up"></i>
+                <span>Browse Requests</span>
+            </a>
             <a href="{% url 'exchange:potential_matches' %}"
                 class="sidebar-link {% if 'exchange' in request.path and 'potential' in request.path %}active{% endif %}">
                 <i class="fas fa-magic"></i>

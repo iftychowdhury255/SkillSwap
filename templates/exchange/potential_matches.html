@@ -14,13 +14,10 @@
         <!-- Skill Request Header -->
         <div class="col-12">
             <div class="alert alert-info border-0 shadow-sm mb-3">
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-lightbulb fa-2x me-3 text-primary"></i>
-                    <div>
-                        <h6 class="mb-0 fw-bold">You're looking to learn: {{ match_group.skill.name }}</h6>
-                        <small class="text-muted">{{ match_group.count }} potential teacher{{
-                            match_group.count|pluralize }} found</small>
-                    </div>
+                <div>
+                    <h6 class="mb-0 fw-bold">You're looking to learn: {{ match_group.skill.name }}</h6>
+                    <small class="text-muted">{{ match_group.count }} potential teacher{{ match_group.count|pluralize }}
+                        found</small>
                 </div>
             </div>
         </div>

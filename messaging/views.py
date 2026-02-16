@@ -22,6 +22,11 @@ class ConversationListView(LoginRequiredMixin, ListView):
             print(f"Error loading conversations: {str(e)}")
             return []
 
+    def get(self, request, *args, **kwargs):
+        # Mark all incoming unread messages as read when the inbox is visited
+        Message.objects.filter(receiver=request.user, is_read=False).update(is_read=True)
+        return super().get(request, *args, **kwargs)
+
 
 class ChatDetailView(LoginRequiredMixin, DetailView):
     """Chat interface with another user"""
