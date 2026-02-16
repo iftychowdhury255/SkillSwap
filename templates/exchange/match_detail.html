@@ -1,0 +1,625 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Exchange Details - SkillSwap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<style>
+    .exchange-header {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 4px 15px rgba(0, 180, 219, 0.2);
+    }
+
+    .exchange-header h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .exchange-header h2 i {
+        font-size: 1.4rem;
+    }
+
+    /* Breadcrumb */
+    .custom-breadcrumb {
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e9ecef;
+    }
+
+    .custom-breadcrumb .breadcrumb {
+        margin: 0;
+        background: transparent;
+        padding: 0;
+    }
+
+    .custom-breadcrumb .breadcrumb-item {
+        font-size: 0.85rem;
+    }
+
+    .custom-breadcrumb .breadcrumb-item a {
+        color: #00b4db;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .custom-breadcrumb .breadcrumb-item a:hover {
+        color: #0083b0;
+    }
+
+    .custom-breadcrumb .breadcrumb-item.active {
+        color: #7f8c8d;
+    }
+
+    /* Main Card */
+    .exchange-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e9ecef;
+    }
+
+    .card-header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f0f0f0;
+        margin-bottom: 1.5rem;
+    }
+
+    .card-title-main {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .status-badge {
+        padding: 0.4rem 1rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-badge.pending {
+        background: #f39c12;
+        color: white;
+    }
+
+    .status-badge.accepted {
+        background: #00b4db;
+        color: white;
+    }
+
+    .status-badge.completed {
+        background: #1abc9c;
+        color: white;
+    }
+
+    .status-badge.rejected {
+        background: #95a5a6;
+        color: white;
+    }
+
+    /* Exchange Skills Display */
+    .exchange-skills {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .skill-box {
+        background: #f8f9fa;
+        padding: 1.25rem;
+        border-radius: 10px;
+        text-align: center;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .skill-box:hover {
+        border-color: #00b4db;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0, 180, 219, 0.15);
+    }
+
+    .skill-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: #7f8c8d;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .skill-name {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+
+    .skill-box.offered .skill-name {
+        color: #00b4db;
+    }
+
+    .skill-box.requested .skill-name {
+        color: #1abc9c;
+    }
+
+    .skill-user {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+    }
+
+    .exchange-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #00b4db;
+        font-size: 2rem;
+    }
+
+    /* Notes Section */
+    .notes-section {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #00b4db;
+        margin-bottom: 1.5rem;
+    }
+
+    .notes-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .notes-content {
+        color: #555;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Alert Box */
+    .info-alert {
+        background: linear-gradient(135deg, rgba(0, 180, 219, 0.1), rgba(0, 131, 176, 0.05));
+        border-left: 4px solid #00b4db;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .info-alert i {
+        font-size: 1.5rem;
+        color: #00b4db;
+    }
+
+    .info-alert-content {
+        flex: 1;
+    }
+
+    .info-alert-content strong {
+        color: #00b4db;
+        font-weight: 700;
+    }
+
+    .info-alert-content p {
+        margin: 0;
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    /* Status Form */
+    .status-form-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e9ecef;
+    }
+
+    .form-section-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .status-form-wrapper {
+        background: #f8f9fa;
+        padding: 1.25rem;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+    }
+
+    .update-btn {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .update-btn:hover {
+        background: linear-gradient(135deg, #0083b0 0%, #006a8e 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(0, 180, 219, 0.3);
+    }
+
+    /* Completion Card */
+    .completion-card {
+        background: linear-gradient(135deg, rgba(26, 188, 156, 0.1), rgba(22, 160, 133, 0.05));
+        border: 2px solid #1abc9c;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    .completion-card i {
+        font-size: 3rem;
+        color: #1abc9c;
+        margin-bottom: 1rem;
+    }
+
+    .completion-card h4 {
+        color: #1abc9c;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .completion-card p {
+        color: #555;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .review-btn {
+        background: #1abc9c;
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .review-btn:hover {
+        background: #16a085;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(26, 188, 156, 0.3);
+    }
+
+    /* Sidebar Cards */
+    .sidebar-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        border: 1px solid #e9ecef;
+    }
+
+    .sidebar-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    /* Timeline */
+    .timeline-item {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .timeline-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+    }
+
+    .timeline-icon.initiated {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+    }
+
+    .timeline-icon.accepted {
+        background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+        color: white;
+    }
+
+    .timeline-icon.completed {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .timeline-content h6 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.2rem;
+    }
+
+    .timeline-content .timeline-date {
+        font-size: 0.75rem;
+        color: #95a5a6;
+        margin-bottom: 0.1rem;
+    }
+
+    .timeline-content .timeline-user {
+        font-size: 0.75rem;
+        color: #7f8c8d;
+    }
+
+    /* Chat Card */
+    .chat-card {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border-radius: 12px;
+        padding: 1.5rem;
+        text-align: center;
+        color: white;
+    }
+
+    .chat-card i {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.8;
+    }
+
+    .chat-card h5 {
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .chat-card p {
+        font-size: 0.85rem;
+        margin-bottom: 1.25rem;
+        opacity: 0.9;
+    }
+
+    .chat-btn {
+        background: white;
+        color: #00b4db;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .chat-btn:hover {
+        background: rgba(255, 255, 255, 0.9);
+        color: #00b4db;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .exchange-header h2 {
+            font-size: 1.4rem;
+        }
+
+        .exchange-skills {
+            grid-template-columns: 1fr;
+        }
+
+        .exchange-icon {
+            transform: rotate(90deg);
+            margin: 1rem 0;
+        }
+
+        .card-header-section {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="exchange-header">
+    <div class="container">
+        <h2><i class="bi bi-arrow-left-right"></i> Exchange Details</h2>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="custom-breadcrumb">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'exchange:match_list' %}">My Exchanges</a></li>
+                <li class="breadcrumb-item active">Exchange Details</li>
+            </ol>
+        </nav>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <!-- Exchange Card -->
+            <div class="exchange-card">
+                <div class="card-header-section">
+                    <h4 class="card-title-main">Exchange with {{ other_user.username|default:"Partner" }}</h4>
+                    <span
+                        class="status-badge {% if match.status == 'pending' %}pending{% elif match.status == 'accepted' %}accepted{% elif match.status == 'completed' %}completed{% else %}rejected{% endif %}">
+                        {{ match.get_status_display }}
+                    </span>
+                </div>
+
+                <div class="exchange-skills">
+                    <div class="skill-box offered">
+                        <p class="skill-label">Offered Skill</p>
+                        <h5 class="skill-name">{{ match.offer.skill.name }}</h5>
+                        <p class="skill-user">by {{ match.offer.user.username }}</p>
+                    </div>
+                    <div class="exchange-icon">
+                        <i class="bi bi-arrow-left-right"></i>
+                    </div>
+                    <div class="skill-box requested">
+                        <p class="skill-label">Requested Skill</p>
+                        <h5 class="skill-name">{{ match.request.skill.name }}</h5>
+                        <p class="skill-user">by {{ match.request.user.username }}</p>
+                    </div>
+                </div>
+
+                {% if match.notes %}
+                <div class="notes-section">
+                    <h6 class="notes-title">Notes</h6>
+                    <p class="notes-content">{{ match.notes }}</p>
+                </div>
+                {% endif %}
+
+                {% if match.status == 'accepted' %}
+                <div class="info-alert">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div class="info-alert-content">
+                        <strong>Exchange Active!</strong>
+                        <p>You can now use the chat system to coordinate your sessions.</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Action Card -->
+            {% if form %}
+            <div class="status-form-card">
+                <h5 class="form-section-title">Manage Status</h5>
+                <div class="status-form-wrapper">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="update-btn">
+                            <i class="bi bi-check-circle"></i> Update Exchange Status
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if match.status == 'completed' %}
+            <!-- Review Prompt -->
+            <div class="completion-card">
+                <i class="bi bi-star-fill"></i>
+                <h4>Exchange Complete!</h4>
+                <p>How was your experience? Leave a review to help the community and earn <strong>1 extra
+                        credit</strong>.</p>
+                <a href="{% url 'reviews:review_create' match.pk %}" class="review-btn">
+                    <i class="bi bi-pencil-fill"></i> Leave a Review
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Timeline -->
+            <div class="sidebar-card">
+                <h5 class="sidebar-title">Exchange Timeline</h5>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon initiated">
+                            <i class="bi bi-plus-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h6>Initiated</h6>
+                            <p class="timeline-date">{{ match.matched_on|date:"M d, Y" }}</p>
+                            <p class="timeline-user">by {{ match.created_by.username }}</p>
+                        </div>
+                    </div>
+                    {% if match.status != 'pending' and match.status != 'rejected' %}
+                    <div class="timeline-item">
+                        <div class="timeline-icon accepted">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h6>Accepted</h6>
+                            <p class="timeline-date">{{ match.updated_at|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if match.status == 'completed' %}
+                    <div class="timeline-item">
+                        <div class="timeline-icon completed">
+                            <i class="bi bi-flag-checkered"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h6>Completed</h6>
+                            <p class="timeline-date">{{ match.updated_at|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if match.status == 'accepted' %}
+            <div class="chat-card">
+                <i class="bi bi-chat-dots-fill"></i>
+                <h5>Contact Partner</h5>
+                <p>Ready to schedule your session? Start a conversation now.</p>
+                {% if other_user %}
+                <a href="{% url 'messaging:chat' other_user.username %}" class="chat-btn">
+                    <i class="bi bi-send-fill"></i> Open Chat
+                </a>
+                {% else %}
+                <p style="opacity: 0.7; font-size: 0.8rem;">Partner information unavailable</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

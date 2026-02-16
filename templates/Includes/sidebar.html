@@ -1,0 +1,114 @@
+<div class="sidebar">
+    <div class="sidebar-nav">
+        <!-- User Profile Section -->
+        <div class="sidebar-user-profile">
+            <div class="user-avatar">
+                {% if user.profile_image %}
+                <img src="{{ user.profile_image.url }}" alt="{{ user.username }}">
+                {% else %}
+                <div class="avatar-placeholder">
+                    {{ user.username|make_list|first|upper }}
+                </div>
+                {% endif %}
+            </div>
+            <div class="user-info">
+                <h6 class="user-name">{{ user.get_full_name_or_username }}</h6>
+                <p class="user-credits">
+                    <i class="fas fa-coins text-warning"></i>
+                    <span>{{ user_credits|default:0 }} Credits</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="sidebar-divider"></div>
+
+        <!-- Main Navigation -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-home"></i> Main Menu
+            </div>
+            <a href="{% url 'dashboard' %}"
+                class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{% url 'skills:browse_skills' %}"
+                class="sidebar-link {% if 'skills' in request.path and 'browse' in request.path %}active{% endif %}">
+                <i class="fas fa-compass"></i>
+                <span>Browse Skills</span>
+            </a>
+            <a href="{% url 'exchange:potential_matches' %}"
+                class="sidebar-link {% if 'exchange' in request.path and 'potential' in request.path %}active{% endif %}">
+                <i class="fas fa-magic"></i>
+                <span>Find Matches</span>
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="sidebar-divider"></div>
+
+        <!-- My Activity Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-chart-line"></i> My Activity
+            </div>
+            <a href="{% url 'skills:my_offers' %}"
+                class="sidebar-link {% if 'skills' in request.path and 'my-offers' in request.path %}active{% endif %}">
+                <i class="fas fa-graduation-cap"></i>
+                <span>My Offers</span>
+                {% if active_offers > 0 %}
+                <span class="sidebar-badge bg-success">{{ active_offers }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'skills:my_requests' %}"
+                class="sidebar-link {% if 'skills' in request.path and 'my-requests' in request.path %}active{% endif %}">
+                <i class="fas fa-lightbulb"></i>
+                <span>My Requests</span>
+                {% if active_requests > 0 %}
+                <span class="sidebar-badge bg-info">{{ active_requests }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'exchange:match_list' %}"
+                class="sidebar-link {% if 'exchange' in request.path and 'matches' in request.path %}active{% endif %}">
+                <i class="fas fa-handshake"></i>
+                <span>My Exchanges</span>
+                {% if accepted_matches > 0 %}
+                <span class="sidebar-badge bg-primary">{{ accepted_matches }}</span>
+                {% endif %}
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="sidebar-divider"></div>
+
+        <!-- Communication Section -->
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">
+                <i class="fas fa-comments"></i> Communication
+            </div>
+            <a href="{% url 'messaging:conversation_list' %}"
+                class="sidebar-link {% if 'messaging' in request.path %}active{% endif %}">
+                <i class="fas fa-comment-alt"></i>
+                <span>Messages</span>
+                {% if unread_messages_count > 0 %}
+                <span class="sidebar-badge bg-danger pulse">{{ unread_messages_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'notifications:notification_list' %}"
+                class="sidebar-link {% if 'notifications' in request.path %}active{% endif %}">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                {% if unread_notifications_count > 0 %}
+                <span class="sidebar-badge bg-warning pulse">{{ unread_notifications_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'credits:transaction_list' %}"
+                class="sidebar-link {% if 'credits' in request.path %}active{% endif %}">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+</div>

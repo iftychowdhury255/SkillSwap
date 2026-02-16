@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Matches - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold fs-2 mb-2">Find Your Perfect Exchange</h2>
+        <p class="text-muted">We've found these potential matches based on your skills and what you're looking for.</p>
+    </div>
+
+    <div class="row g-4">
+        {% for match_group in potential_matches %}
+        <!-- Skill Request Header -->
+        <div class="col-12">
+            <div class="alert alert-info border-0 shadow-sm mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-lightbulb fa-2x me-3 text-primary"></i>
+                    <div>
+                        <h6 class="mb-0 fw-bold">You're looking to learn: {{ match_group.skill.name }}</h6>
+                        <small class="text-muted">{{ match_group.count }} potential teacher{{
+                            match_group.count|pluralize }} found</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Offers for this Request -->
+        {% for offer in match_group.offers %}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100 hover-translate transition">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-sm-5">
+                            <div class="p-3 bg-primary bg-opacity-10 rounded-3 text-center h-100">
+                                <p class="text-muted small text-uppercase mb-1">They Teach</p>
+                                <h5 class="fw-bold text-primary mb-0">{{ offer.skill.name }}</h5>
+                                <p class="small text-muted mb-0">by {{ offer.user.username }}</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 text-center py-3 py-sm-0">
+                            <i class="fas fa-exchange-alt fa-2x text-muted opacity-25"></i>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="p-3 bg-success bg-opacity-10 rounded-3 text-center h-100">
+                                <p class="text-muted small text-uppercase mb-1">You Want</p>
+                                <h5 class="fw-bold text-success mb-0">{{ match_group.request.skill.name }}</h5>
+                                <p class="small text-muted mb-0">to learn</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-light text-dark border me-1">{{ offer.experience_level }}
+                                    Level</span>
+                                <span class="badge bg-light text-primary border">Smart Match</span>
+                            </div>
+                            <a href="{% url 'exchange:match_create' offer.id match_group.request.id %}"
+                                class="btn btn-primary shadow-sm">
+                                <i class="fas fa-bolt me-1"></i> Request Exchange
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="opacity-25 mb-4">
+                <i class="fas fa-users-slash fa-5x"></i>
+            </div>
+            <h4>No matches found yet</h4>
+            <p class="text-muted mb-4">Try adding more skills you want to learn or offers you can teach.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'skills:offer_create' %}" class="btn btn-primary">Offer a Skill</a>
+                <a href="{% url 'skills:request_create' %}" class="btn btn-outline-primary">Request a Skill</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user.username }}'s Profile - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Profile Sidebar -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm text-center p-4 mb-4">
+                <div class="profile-image-container mb-3">
+                    {% if user.profile_image %}
+                    <img src="{{ user.profile_image.url }}" alt="{{ user.username }}" class="rounded-circle shadow-sm"
+                        style="width: 150px; height: 150px; object-fit: cover; border: 4px solid #fff;">
+                    {% else %}
+                    <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm"
+                        style="width: 150px; height: 150px; border: 4px solid #fff;">
+                        <i class="fas fa-user fa-4x text-muted"></i>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <h2 class="h4 font-weight-bold mb-1">{{ user.get_full_name_or_username }}</h2>
+                <p class="text-muted small mb-3">@{{ user.username }}</p>
+
+                {% if user.location %}
+                <p class="text-dark small mb-3">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i> {{ user.location }}
+                </p>
+                {% endif %}
+
+                <div class="d-flex justify-content-center gap-3 mb-4">
+                    <div class="text-center">
+                        <span class="d-block h5 mb-0 font-weight-bold">{{ user.credits }}</span>
+                        <span class="text-muted small">Credits</span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="{% url 'profile_update' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-edit me-2"></i> Edit Profile
+                    </a>
+                    <a href="{% url 'change_password' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-key me-2"></i> Change Password
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats/Meta -->
+            <div class="card border-0 shadow-sm p-3 mb-4">
+                <ul class="list-unstyled mb-0">
+                    <li class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                        <span class="text-muted small">Member since</span>
+                        <span class="small font-weight-bold">{{ user.date_joined|date:"M Y" }}</span>
+                    </li>
+                    <li class="d-flex justify-content-between">
+                        <span class="text-muted small">Last updated</span>
+                        <span class="small font-weight-bold">{{ user.updated_at|timesince }} ago</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Profile Main Content -->
+        <div class="col-lg-8">
+            <!-- About Me -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 font-weight-bold"><i class="fas fa-user-circle text-primary me-2"></i> About Me</h5>
+                </div>
+                <div class="card-body">
+                    {% if user.bio %}
+                    <p class="text-secondary">{{ user.bio }}</p>
+                    {% else %}
+                    <p class="text-muted italic mb-0">No bio provided yet. Tell others about yourself!</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Contact & Information -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 font-weight-bold"><i class="fas fa-info-circle text-primary me-2"></i> Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small d-block">Email Address</label>
+                            <span class="font-weight-bold text-dark">{{ user.email }}</span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small d-block">Phone Number</label>
+                            <span class="font-weight-bold text-dark">{{ user.phone|default:"Not provided" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 font-weight-bold"><i class="fas fa-tools text-primary me-2"></i> Skills</h5>
+                </div>
+                <div class="card-body">
+                    {% if user.skills.all %}
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for skill in user.skills.all %}
+                        <span class="badge bg-light text-primary px-3 py-2" style="border: 1px solid #e2e8f0;">
+                            <i class="fas fa-check-circle me-1 small"></i> {{ skill.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted mb-0">No skills listed yet. Add skills to your profile!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

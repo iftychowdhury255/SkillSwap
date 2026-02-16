@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}All Skills{% endblock %}
+
+{% block content %}
+<h2>All Skills</h2>
+
+<p>Total Skills: {{ total_skills }}</p>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Skill</th>
+            <th>Active Offers</th>
+            <th>Active Requests</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for skill in skills %}
+        <tr>
+            <td>{{ skill.name }}</td>
+            <td>{{ skill.offer_count }}</td>
+            <td>{{ skill.request_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No skills available.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

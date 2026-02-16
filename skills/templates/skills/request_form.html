@@ -1,0 +1,337 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} - SkillSwap{% endblock %}
+
+{% block extra_css %}
+<style>
+    .skill-request-hero {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0.5rem;
+    }
+
+    .form-card {
+        border: none;
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .form-section {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        margin: -1.5rem -1.5rem 1.5rem -1.5rem;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .form-section h5 {
+        margin: 0;
+        color: #495057;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-section-icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #00b4db;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    .help-text {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+    }
+
+    .skill-selector-wrapper {
+        background: white;
+        border: 2px dashed #dee2e6;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .skill-selector-wrapper:hover {
+        border-color: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+    }
+
+    .skill-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .skill-tab {
+        flex: 1;
+        padding: 0.75rem;
+        border: 2px solid #dee2e6;
+        border-radius: 0.5rem;
+        background: white;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .skill-tab:hover {
+        border-color: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        background: #f8f9ff;
+    }
+
+    .skill-tab.active {
+        border-color: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+    }
+
+    .skill-tab-content {
+        display: none;
+    }
+
+    .skill-tab-content.active {
+        display: block;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        border: none;
+        padding: 0.75rem 2.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        border-radius: 0.5rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(102, 126, 234, 0.3);
+    }
+
+    .info-box {
+        background: #e7f3ff;
+        border-left: 4px solid #0066cc;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-box i {
+        color: #0066cc;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <!-- Hero Section -->
+    <div class="skill-request-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="fw-bold mb-2">
+                        <i class="fas fa-lightbulb me-2"></i>{{ title }}
+                    </h1>
+                    <p class="mb-0 opacity-90">Tell us what you want to learn and we'll connect you with the perfect
+                        teacher</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <a href="{% url 'skills:my_requests' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-list me-2"></i>My Requests
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <!-- Info Box -->
+            <div class="info-box">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>How it works:</strong> Create a skill request and we'll match you with users who can teach you.
+                You'll spend 1 credit to initiate an exchange.
+            </div>
+
+            <div class="card form-card">
+                <div class="card-body p-4 p-lg-5">
+                    <form method="post" id="skillRequestForm">
+                        {% csrf_token %}
+
+                        <!-- Skill Selection Section -->
+                        <div class="form-section">
+                            <h5>
+                                <span class="form-section-icon">
+                                    <i class="fas fa-star"></i>
+                                </span>
+                                Choose Your Skill
+                            </h5>
+                        </div>
+
+                        <div class="skill-selector-wrapper">
+                            <div class="skill-tabs">
+                                <div class="skill-tab active" data-tab="existing">
+                                    <i class="fas fa-list me-2"></i>Select Existing Skill
+                                </div>
+                                <div class="skill-tab" data-tab="new">
+                                    <i class="fas fa-plus me-2"></i>Create New Skill
+                                </div>
+                            </div>
+
+                            <div class="skill-tab-content active" id="existing-skill">
+                                <div class="mb-3">
+                                    <label for="{{ form.skill.id_for_label }}" class="form-label">
+                                        <i class="fas fa-search me-1"></i>Search & Select Skill
+                                    </label>
+                                    {{ form.skill }}
+                                    <div class="help-text">Choose from our existing skills database</div>
+                                </div>
+                            </div>
+
+                            <div class="skill-tab-content" id="new-skill">
+                                <div class="mb-3">
+                                    <label for="{{ form.skill_name.id_for_label }}" class="form-label">
+                                        <i class="fas fa-keyboard me-1"></i>New Skill Name
+                                    </label>
+                                    {{ form.skill_name }}
+                                    <div class="help-text">{{ form.skill_name.help_text }}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Request Details Section -->
+                        <div class="form-section">
+                            <h5>
+                                <span class="form-section-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </span>
+                                Request Details
+                            </h5>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-12">
+                                <label for="{{ form.title.id_for_label }}" class="form-label">
+                                    <i class="fas fa-heading me-1"></i>Request Title *
+                                </label>
+                                {{ form.title }}
+                                <div class="help-text">Give your request a clear, descriptive title</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="{{ form.reason.id_for_label }}" class="form-label">
+                                    <i class="fas fa-comment-dots me-1"></i>Why Do You Want to Learn This? *
+                                </label>
+                                {{ form.reason }}
+                                <div class="help-text">Share your motivation and goals - this helps teachers understand
+                                    your needs</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="{{ form.desired_level.id_for_label }}" class="form-label">
+                                    <i class="fas fa-chart-line me-1"></i>Desired Skill Level *
+                                </label>
+                                {{ form.desired_level }}
+                                <div class="help-text">What level do you want to reach?</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="{{ form.preferred_times.id_for_label }}" class="form-label">
+                                    <i class="fas fa-clock me-1"></i>Preferred Learning Times
+                                </label>
+                                {{ form.preferred_times }}
+                                <div class="help-text">When are you available to learn?</div>
+                            </div>
+                        </div>
+
+                        <!-- Form Errors -->
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            {{ form.non_field_errors }}
+                        </div>
+                        {% endif %}
+
+                        <!-- Submit Section -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 border-top">
+                            <a href="{% url 'skills:my_requests' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i class="fas fa-paper-plane me-2"></i>Create Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {
+        // Skill tab switching
+        $('.skill-tab').on('click', function () {
+            const tab = $(this).data('tab');
+
+            // Update active tab
+            $('.skill-tab').removeClass('active');
+            $(this).addClass('active');
+
+            // Show corresponding content
+            $('.skill-tab-content').removeClass('active');
+            $(`#${tab}-skill`).addClass('active');
+
+            // Clear the non-active field
+            if (tab === 'existing') {
+                $('#{{ form.skill_name.id_for_label }}').val('');
+            } else {
+                $('#{{ form.skill.id_for_label }}').val('');
+            }
+        });
+
+        // Form validation enhancement
+        $('#skillRequestForm').on('submit', function (e) {
+            const skillSelect = $('#{{ form.skill.id_for_label }}').val();
+            const skillName = $('#{{ form.skill_name.id_for_label }}').val();
+
+            if (!skillSelect && !skillName) {
+                e.preventDefault();
+                alert('Please select an existing skill or enter a new skill name.');
+                return false;
+            }
+        });
+
+        // Auto-resize textarea
+        $('textarea').on('input', function () {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+    });
+</script>
+{% endblock %}

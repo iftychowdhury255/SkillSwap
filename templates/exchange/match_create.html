@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Request Exchange - SkillSwap{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 fw-bold"><i class="fas fa-paper-plane me-2"></i> Send Exchange Request</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-warning border-0 shadow-sm d-flex align-items-center mb-4">
+                        <i class="fas fa-coins me-3 fa-lg"></i>
+                        <div>
+                            <strong>Credit Notice:</strong> This action will deduct <span class="fw-bold text-danger">1
+                                credit</span> from your balance to initiate the handshake.
+                        </div>
+                    </div>
+
+                    <div class="row text-center mb-5 g-3">
+                        <div class="col-md-5">
+                            <div class="p-3 bg-light rounded shadow-sm border h-100">
+                                <p class="text-muted small text-uppercase mb-1">Offered Skill</p>
+                                <h5 class="fw-bold text-primary mb-0">{{ offer.skill.name }}</h5>
+                                <p class="small mb-0">by {{ offer.user.username }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-center justify-content-center py-2">
+                            <i class="fas fa-handshake fa-2x text-primary opacity-50"></i>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="p-3 bg-light rounded shadow-sm border h-100">
+                                <p class="text-muted small text-uppercase mb-1">Requested Skill</p>
+                                <h5 class="fw-bold text-success mb-0">{{ request.skill.name }}</h5>
+                                <p class="small mb-0">by {{ request.user.username }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Personal Note</label>
+                            <p class="small text-muted mb-2">Introduce yourself and explain why you're interested in
+                                this exchange.</p>
+                            {{ form.notes|as_crispy_field }}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                                <i class="fas fa-check-circle me-1"></i> Confirm and Spend 1 Credit
+                            </button>
+                            <a href="{% url 'exchange:potential_matches' %}"
+                                class="btn btn-link text-muted mt-2">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

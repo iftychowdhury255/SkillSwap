@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}My Matches{% endblock %}
+
+{% block content %}
+<h2>My Matches</h2>
+
+{% for match in matches %}
+<div style="border:1px solid #ddd; padding:15px; margin-bottom:10px;">
+    <p><strong>Skill:</strong> {{ match.skill_name }}</p>
+    <p><strong>Teacher:</strong> {{ match.offer.user.username }}</p>
+    <p><strong>Learner:</strong> {{ match.request.user.username }}</p>
+    <p><strong>Status:</strong> {{ match.get_status_display }}</p>
+
+    {% if match.status == "pending" %}
+    <a href="{% url 'exchange:match_detail' match.pk %}" class="btn btn-sm btn-primary">Respond</a>
+    {% else %}
+    <a href="{% url 'exchange:match_detail' match.pk %}" class="btn btn-sm btn-outline-secondary">View Details</a>
+    {% endif %}
+</div>
+{% empty %}
+<p>No matches found.</p>
+{% endfor %}
+{% endblock %}

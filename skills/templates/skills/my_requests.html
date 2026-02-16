@@ -1,0 +1,375 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Requests - SkillSwap{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+<style>
+    .my-requests-header {
+        background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+        color: white;
+        padding: 1.5rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 4px 15px rgba(0, 180, 219, 0.2);
+    }
+
+    .my-requests-header h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .my-requests-header h2 i {
+        font-size: 1.4rem;
+    }
+
+    .create-btn {
+        background: white;
+        color: #00b4db;
+        padding: 0.5rem 1.3rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+    }
+
+    .create-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        color: #00b4db;
+    }
+
+    .create-btn i {
+        font-size: 1rem;
+    }
+
+    .my-request-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        border-left: 4px solid #00b4db;
+        position: relative;
+    }
+
+    .my-request-card.inactive {
+        border-left-color: #e74c3c;
+        opacity: 0.85;
+    }
+
+    .my-request-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.9rem;
+        gap: 1rem;
+    }
+
+    .request-title-my {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0;
+        line-height: 1.3;
+    }
+
+    .status-badge {
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .status-badge i {
+        font-size: 0.7rem;
+    }
+
+    .status-badge.active {
+        background: #1abc9c;
+        color: white;
+    }
+
+    .status-badge.inactive {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .skill-info {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 0.9rem;
+        flex-wrap: wrap;
+    }
+
+    .skill-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: #667eea;
+        color: white;
+        padding: 0.35rem 0.9rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+
+    .skill-tag i {
+        font-size: 0.75rem;
+    }
+
+    .level-tag {
+        background: #00b4db;
+        color: white;
+        padding: 0.35rem 0.9rem;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .request-reason-text {
+        color: #666;
+        line-height: 1.5;
+        margin-bottom: 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .request-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #95a5a6;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .request-meta i {
+        font-size: 0.75rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-action {
+        padding: 0.45rem 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border: none;
+    }
+
+    .btn-action i {
+        font-size: 0.75rem;
+    }
+
+    .btn-view {
+        background: #667eea;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #5568d3;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .btn-edit {
+        background: #f39c12;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #e08e0b;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .empty-state-my {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        margin: 2rem 0;
+        border: 2px dashed #dee2e6;
+    }
+
+    .empty-state-my i {
+        font-size: 3.5rem;
+        color: #667eea;
+        margin-bottom: 1rem;
+        opacity: 0.4;
+    }
+
+    .empty-state-my h4 {
+        color: #2c3e50;
+        margin-bottom: 0.6rem;
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+
+    .empty-state-my p {
+        color: #7f8c8d;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .empty-state-my a {
+        background: #667eea;
+        color: white;
+        padding: 0.6rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .empty-state-my a:hover {
+        background: #5568d3;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .my-requests-header h2 {
+            font-size: 1.35rem;
+        }
+
+        .create-btn {
+            padding: 0.45rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .my-request-card {
+            padding: 1rem;
+        }
+
+        .request-title-my {
+            font-size: 1.05rem;
+        }
+
+        .btn-action {
+            padding: 0.4rem 0.85rem;
+            font-size: 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="my-requests-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2><i class="bi bi-hand-thumbs-up-fill"></i> My Skill Requests</h2>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{% url 'skills:request_create' %}" class="create-btn">
+                    <i class="bi bi-plus-circle-fill"></i> Create New Request
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    {% if skill_requests %}
+    <div class="row">
+        {% for skill_request in skill_requests %}
+        <div class="col-lg-6 col-md-12">
+            <div class="my-request-card {% if not skill_request.is_active %}inactive{% endif %}">
+                <div class="card-header-section">
+                    <h5 class="request-title-my">{{ skill_request.title }}</h5>
+                    {% if skill_request.is_active %}
+                    <span class="status-badge active">
+                        <i class="bi bi-check-circle-fill"></i> Active
+                    </span>
+                    {% else %}
+                    <span class="status-badge inactive">
+                        <i class="bi bi-x-circle-fill"></i> Inactive
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="skill-info">
+                    <span class="skill-tag">
+                        <i class="bi bi-bookmark-fill"></i> {{ skill_request.skill.name }}
+                    </span>
+                    <span class="level-tag">{{ skill_request.desired_level }}</span>
+                </div>
+
+                <p class="request-reason-text">{{ skill_request.reason|truncatewords:20 }}</p>
+
+                <div class="request-meta">
+                    <i class="bi bi-calendar3"></i>
+                    <span>Created: {{ skill_request.created_at|date:"M d, Y" }}</span>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="{% url 'skills:request_detail' skill_request.pk %}" class="btn-action btn-view">
+                        <i class="bi bi-eye-fill"></i> View
+                    </a>
+                    <a href="{% url 'skills:request_edit' skill_request.pk %}" class="btn-action btn-edit">
+                        <i class="bi bi-pencil-fill"></i> Edit
+                    </a>
+                    <a href="{% url 'skills:request_delete' skill_request.pk %}" class="btn-action btn-delete">
+                        <i class="bi bi-trash-fill"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state-my">
+        <i class="bi bi-inbox"></i>
+        <h4>No Requests Yet</h4>
+        <p>You haven't created any skill requests yet.</p>
+        <a href="{% url 'skills:request_create' %}">Create your first request</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
